@@ -1,0 +1,27 @@
+==================================================
+ DEVICE VALIDATION REPORT - Raspberry Pi 5
+ DATE/TIME: 2026-04-21 01:13:30
+--------------------------------------------------
+ TESTS TO BE EXECUTED:
+  [ ] test_soc_temp
+  [ ] test_usb_count
+  [ ] test_uart_loopback
+  [ ] test_usb_flash_rw
+  [ ] test_pwm_loopback
+  [ ] test_fan_thermal_impact
+==================================================
+
+[01:13:30] test_soc_temp             | PASS  | 124.25°F
+[01:13:30] test_usb_count            | PASS  | Found 1 Expected 1. Mount: OK
+[01:13:30] test_uart_loopback        | PASS  | TX/RX Match
+[01:13:30] test_usb_flash_rw         | PASS  | R/W verified
+[01:13:30] test_pwm_loopback         | FAIL  | PWM Error: [Errno 22] Invalid argument
+[01:13:35] test_fan_thermal_impact   | PASS  | Temp drop: 1.65°C — fan confirmed spinning
+
+==================================================
+ FINAL TEST SUMMARY
+--------------------------------------------------
+ TESTS PASSED:  5
+ TESTS FAILED:  1
+ TOTAL YIELD:   83.3%
+==================================================

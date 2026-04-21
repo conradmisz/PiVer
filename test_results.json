@@ -1,0 +1,38 @@
+[
+    {
+        "test": "test_soc_temp",
+        "status": "PASS",
+        "message": "117.32\u00b0F",
+        "time": "01:14:54"
+    },
+    {
+        "test": "test_usb_count",
+        "status": "PASS",
+        "message": "Found 1 Expected 1. Mount: OK",
+        "time": "01:14:55"
+    },
+    {
+        "test": "test_uart_loopback",
+        "status": "PASS",
+        "message": "TX/RX Match",
+        "time": "01:14:55"
+    },
+    {
+        "test": "test_usb_flash_rw",
+        "status": "PASS",
+        "message": "R/W verified",
+        "time": "01:14:55"
+    },
+    {
+        "test": "test_pwm_loopback",
+        "status": "FAIL",
+        "message": "PWM Error: [Errno 22] Invalid argument",
+        "time": "01:14:55"
+    },
+    {
+        "test": "test_fan_thermal_impact",
+        "status": "PASS",
+        "message": "Temp drop: 2.75\u00b0C \u2014 fan confirmed spinning",
+        "time": "01:15:00"
+    }
+]

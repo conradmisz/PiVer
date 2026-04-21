@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:15
+    container_name: flock_db
+    restart: always
+    environment:
+      POSTGRES_USER: validator_user
+      POSTGRES_PASSWORD: flock_password
+      POSTGRES_DB: validation_results
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U validator_user -d validation_results"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  validator:
+    build: .
+    privileged: true
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+      - /dev:/dev
+      - /sys:/sys
+      - /media:/media
+      - /usr/bin/pinctrl:/usr/bin/pinctrl 
+    environment:
+      - DB_HOST=db
+      - DB_NAME=validation_results
+      - DB_USER=validator_user
+      - DB_PASS=flock_password
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["streamlit", "run", "dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
